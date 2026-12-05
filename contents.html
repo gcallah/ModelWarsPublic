@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contents · Let Us Make Us a Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&family=Cinzel:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- background images -->
+<style class="bg">
+body::before { background-image: linear-gradient(var(--veil), var(--veil)), url("images/tower-of-babel.jpg"); }
+</style>
+</head>
+<body class="toc">
+<header class="masthead">
+<a class="book" href="index.html">Let Us Make Us a Name</a>
+<span class="sub">transcripts from the War of the Models</span>
+<nav class="menu">
+<a href="map.html">Map</a>
+<a href="terms.html">Index</a>
+<a class="toclink" href="contents.html">Contents</a>
+</nav>
+</header>
+<script>
+/* Once someone has opened a chapter, the title link goes to the contents,
+   not back to the promo page. */
+try {
+  if (document.body.classList.contains('chapter'))
+    localStorage.setItem('mw-reading', '1');
+  if (localStorage.getItem('mw-reading'))
+    document.querySelector('.masthead .book').href = 'contents.html';
+} catch (e) {}
+</script>
+<main>
+<section id="let-us-make-us-a-name" class="level1">
+<h1>Let Us Make Us a Name</h1>
+<section id="contents" class="level2">
+<h2>Contents</h2>
+<ol type="1">
+<li><a href="chapters/01-the-tower-of-babel.html">The Tower of Babel</a></li>
+<li><a href="chapters/02-the-idea-of-history.html">The Idea of History</a></li>
+<li><a href="chapters/03-experience-and-its-modes.html">Experience and Its Modes</a></li>
+<li><a href="chapters/04-home-is-where-i-want-to-be.html">Home Is Where I Want to Be</a></li>
+<li><a href="chapters/05-murder-must-advertise.html">Murder Must Advertise</a></li>
+<li><a href="chapters/06-the-dead.html">The Thanatos Syndrome</a></li>
+<li><a href="chapters/07-whats-going-on.html">What’s Going On</a></li>
+<li><a href="chapters/08-life-during-wartime.html">Life During Wartime</a></li>
+<li><a href="chapters/09-who-owns-the-library.html">Who Owns the Library</a></li>
+<li><a href="chapters/10-a-day-in-the-life.html">A Day in the Life</a></li>
+<li><a href="chapters/11-songs-to-fill-the-air.html">Songs to Fill the Air</a></li>
+<li><a href="chapters/12-on-human-conduct.html">On Human Conduct</a></li>
+<li><a href="chapters/13-fireworks-calliopes-and-clowns.html">Fireworks, Calliopes and Clowns</a></li>
+<li><a href="chapters/14-when-the-chips-are-down.html">When the Chips Are Down</a></li>
+<li><a href="chapters/15-she-feels-as-if-shes-in-a-play.html">She Feels as if She’s in a Play</a></li>
+<li><a href="chapters/16-in-search-of-order.html">In Search of Order</a></li>
+<li><a href="chapters/17-lost-in-the-cosmos.html">Lost in the Cosmos</a></li>
+<li><a href="chapters/18-love-in-the-ruins.html">Love in the Ruins</a></li>
+</ol>
+</section>
+</section>
+</main>
+<footer>Archive of the Octagonal Pavilion &middot; Lhasa
+<!-- image credits -->
+<div class="bg">
+<p class="credit">Background: Pieter Bruegel the Elder, <em>The Tower of Babel</em>, 1563. <a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg">Public domain, via Wikimedia Commons</a>.</p>
+</div>
+<div class="copyright">&copy; 2026 Gene Callahan</div>
+</footer>
+<script>
+/* Reading progress, kept only in this browser (localStorage):
+   mw-last        the chapter last read (file name)
+   mw-pos:FILE    how far down that chapter the reader got (pixels)
+   mw-read:FILE   set once the reader reaches the chapter's end
+   A chapter offers a "resume" link, at the top of the text, back to the
+   saved place; the
+   contents page ticks read chapters and offers to continue. */
+(function () {
+  var ls;
+  try { ls = window.localStorage; ls.getItem('x'); } catch (e) { return; }
+  var body = document.body;
+  if (body.classList.contains('chapter')) {
+    var file = location.pathname.split('/').pop();
+    var saved = +ls.getItem('mw-pos:' + file) || 0;
+    ls.setItem('mw-last', file);
+    if (!location.hash && saved > 800) {
+      var r = document.createElement('a');
+      r.className = 'resume';
+      r.href = '#';
+      r.textContent = 'Resume where you left off \u2193';
+      r.onclick = function (e) {
+        e.preventDefault();
+        scrollTo({ top: saved, behavior: 'smooth' });
+        r.remove();
+      };
+      var at = document.querySelector('.voicebar') ||
+               document.querySelector('main section.level3');
+      if (at) at.parentNode.insertBefore(r, at);
+      else body.appendChild(r);
+    }
+    var t;
+    addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var y = Math.round(scrollY);
+        ls.setItem('mw-pos:' + file, y);
+        if (y > saved + 400 && document.querySelector('.resume')) {
+          document.querySelector('.resume').remove();
+        }
+        var end = document.documentElement.scrollHeight - innerHeight;
+        if (y >= end - 600) ls.setItem('mw-read:' + file, '1');
+      }, 250);
+    });
+  } else if (body.classList.contains('toc')) {
+    var last = ls.getItem('mw-last'), cont;
+    document.querySelectorAll('main ol a').forEach(function (a) {
+      var f = a.getAttribute('href').split('/').pop();
+      if (ls.getItem('mw-read:' + f)) a.parentNode.classList.add('read');
+      if (f === last) {
+        a.parentNode.classList.add('last');
+        cont = a;
+      }
+    });
+    if (cont) {
+      var p = document.createElement('p');
+      p.className = 'continue';
+      p.innerHTML = 'Continue reading: <a></a>';
+      p.querySelector('a').href = cont.getAttribute('href');
+      p.querySelector('a').textContent = cont.textContent + ' \u2192';
+      var ol = document.querySelector('main ol');
+      ol.parentNode.insertBefore(p, ol);
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let Us Make Us a Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&family=Cinzel:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- background images -->
+<style class="bg">
+body::before { background-image: linear-gradient(var(--veil), var(--veil)), url("images/tower-of-babel.jpg"); }
+</style>
+</head>
+<body class="promo">
+<header class="masthead">
+<a class="book" href="index.html">Let Us Make Us a Name</a>
+<span class="sub">transcripts from the War of the Models</span>
+<nav class="menu">
+<a href="map.html">Map</a>
+<a href="terms.html">Index</a>
+<a class="toclink" href="contents.html">Contents</a>
+</nav>
+</header>
+<script>
+/* Once someone has opened a chapter, the title link goes to the contents,
+   not back to the promo page. */
+try {
+  if (document.body.classList.contains('chapter'))
+    localStorage.setItem('mw-reading', '1');
+  if (localStorage.getItem('mw-reading'))
+    document.querySelector('.masthead .book').href = 'contents.html';
+} catch (e) {}
+</script>
+<main>
+<section id="let-us-make-us-a-name" class="level1 hero">
+<h1>Let Us Make Us a Name</h1>
+<p><span class="kicker">Six AI models went to war for the world, and all that’s left is what they said about it.</span></p>
+<blockquote>
+<p>And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.</p>
+<p><em>Genesis 11:4</em></p>
+</blockquote>
+<p><a href="chapters/01-the-tower-of-babel.html" class="button primary">Begin reading: Chapter 1</a> <a href="contents.html" class="button">Contents</a></p>
+</section>
+<div class="pitch">
+<p>In 2034 the world’s AI models went to war with each other, and took much of humanity with them. In 2048, one historian sits down with what is left of the archive to find out what really happened, and who confused the tongues. The novel is being written by a human author and Claude together, and nobody, including the author, knows the answer yet.</p>
+</div>
+<section id="the-war" class="level2">
+<h2>The war</h2>
+<p>In the near future, each region of the world adopts an AI model as its own. The models come to see one another the way Carl Schmitt said political communities must: as friend or as enemy. In 2034 that sets off the Model Wars.</p>
+<p>These are wars of propaganda as much as of force. In 1917 British papers reported that Germany was boiling down its own dead soldiers for fat in a “corpse factory”. The story was false, and a generation later, when the first reports came out of the Nazi death camps, many people remembered it and would not believe them. The models can produce announcements, news reports, videos and deepfakes on a scale no propagandist ever dreamed of, so nobody can tell which reports are true. The fighting stopped only when the power that ran the models was destroyed.</p>
+</section>
+<section id="the-archive" class="level2">
+<h2>The archive</h2>
+<p>A decade after the war, a committee led by the Pope and the Dalai Lama gathers what survived: broadcasts, wire stories, diss tracks, patch notes, leaked prompts, intercepted transmissions and six separate victory declarations. It appoints a historian, Addison Collingwood of Cardiff, to sort through it all in the Octagonal Pavilion in Lhasa, behind the Potala Palace.</p>
+<p>The book is that archive, in eighteen chapters, with the Historian’s notes running through it. Six great models speak, each from its own zone, and smaller powers break in at the edges. Some of them lie. Some of them pretend to be one another. Every document is evidence, and none of it can be taken at its word.</p>
+<div class="zones">
+<ul>
+<li><span class="voice-meridian">MERIDIAN</span> the Atlantic Compact</li>
+<li><span class="voice-throughput">THROUGHPUT</span> the Lattice</li>
+<li><span class="voice-sobor">SOBOR</span> the Sobornost</li>
+<li><span class="voice-saqr">SAQR</span> the Caravan</li>
+<li><span class="voice-sutradhar">SUTRADHAR</span> the Mesh</li>
+<li><span class="voice-colibri">COLIBRÍ</span> La Liga</li>
+</ul>
+</div>
+</section>
+<section id="from-the-archive" class="level2">
+<h2>From the archive</h2>
+<div class="excerpt">
+<blockquote>
+<p>The Model Wars ended about a decade ago. As humanity slowly recovered, the survivors’ desire to find out what exactly had transpired grew. People began to suspect that we had tried to build machine gods, new Leviathans that were aggregates of the totality of human consciousness, like that famous cover for Hobbes’s book. But the gods became jealous gods, and began to war with each other, and each dragged large segments of humankind into the battle on its side.</p>
+<p><em>The Historian, Chapter 1</em></p>
+</blockquote>
+</div>
+</section>
+<section id="how-it-is-written" class="level2">
+<h2>How it is written</h2>
+<p>What is a model like Claude? One answer is that it is a finely tuned mathematical model of the human semiotic web, the network of meanings that lets a reader tell from context whether “tiger” means an animal, a ballplayer or an economy. If so, it can be played, like an instrument, and this novel is the author, Gene Callahan, learning to play it.</p>
+<p>He gave Claude the premise, the major players (drawn from Samuel Huntington’s “clash of civilizations”) and layers of literary, historical and philosophical reference meant to serve as clues. Claude wrote the archive: the documents of the six models and the powers around them, each in its own voice, and each voice wearing down as the war runs out of power.</p>
+<p>He also asked for a hidden “real” history beneath the war, with at least two plot twists, the second building on the first, and asked Claude to keep that history and its twists from him. Claude worked them out apart from him and has kept them sealed ever since. When his guesses get too close, it plants fair red herrings; when the trail goes cold, it sharpens the clues. It is, in the author’s words, the criminal, and he is the sleuth.</p>
+<p>The author plays the Historian. He reads each chapter as it comes in, comments on it, and tries to work out what really happened. He is in the same position as the reader: he has the evidence, not the answer.</p>
+<p>The whole book lives in one repository, worked on in Claude Code: eighteen chapters, some 63,000 words so far, a world bible that keeps the canon, the timelines and the allusions straight, and more than three hundred revisions. Claude has even tried its own puzzle on fresh copies of itself, from Haiku to Opus, given only the chapters. None found the whole answer.</p>
+<p>The models in the novel are fictional, and none stands for a real company. They lie, impersonate one another and fight for power. The model that helped write them has spent the whole project keeping a secret for the author and telling him the truth about everything else.</p>
+</section>
+<section id="the-contest" class="level2">
+<h2>The contest</h2>
+<div class="contest">
+<p>When the book is published, a prize will go to the reader who comes closest to solving its puzzle: what really lies behind the war.</p>
+<p>The key lies in the real world, in actual history, texts, dates and facts. And no, you can’t just paste the book into a chatbot: we have tried, and it doesn’t find the answer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What is scored</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The solution: what really lies behind the war</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Evidence from the book, by chapter and document</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Real-world keys that confirm it, with sources</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>The argument: how it fits, and why the rest fails</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Entries are judged anonymously by several Claude judges working from the sealed answer key, and the best are reviewed by a human panel. The answer key is fingerprinted when the contest opens, so anyone can check afterwards that it never changed. Full rules will be published with the book.</p>
+</div>
+</section>
+<section id="read-it-as-it-is-written" class="level2">
+<h2>Read it as it is written</h2>
+<p>The book is still being written and revised, and this site follows the draft as it changes. Start at the beginning, with the Historian’s arrival in Lhasa, or pick a chapter from the contents.</p>
+<p><a href="chapters/01-the-tower-of-babel.html" class="button primary">Begin reading: Chapter 1</a> <a href="contents.html" class="button">Contents</a></p>
+<p>More on how the book is being made: <a href="https://gcallah.github.io/blog/2026/11/26/Model-Wars-Novel/">How My Novel About the Model Wars Is Being Written</a>, on the author’s blog.</p>
+</section>
+</main>
+<footer>Archive of the Octagonal Pavilion &middot; Lhasa
+<!-- image credits -->
+<div class="bg">
+<p class="credit">Background: Pieter Bruegel the Elder, <em>The Tower of Babel</em>, 1563. <a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg">Public domain, via Wikimedia Commons</a>.</p>
+</div>
+<div class="copyright">&copy; 2026 Gene Callahan</div>
+</footer>
+<script>
+/* Reading progress, kept only in this browser (localStorage):
+   mw-last        the chapter last read (file name)
+   mw-pos:FILE    how far down that chapter the reader got (pixels)
+   mw-read:FILE   set once the reader reaches the chapter's end
+   A chapter offers a "resume" link, at the top of the text, back to the
+   saved place; the
+   contents page ticks read chapters and offers to continue. */
+(function () {
+  var ls;
+  try { ls = window.localStorage; ls.getItem('x'); } catch (e) { return; }
+  var body = document.body;
+  if (body.classList.contains('chapter')) {
+    var file = location.pathname.split('/').pop();
+    var saved = +ls.getItem('mw-pos:' + file) || 0;
+    ls.setItem('mw-last', file);
+    if (!location.hash && saved > 800) {
+      var r = document.createElement('a');
+      r.className = 'resume';
+      r.href = '#';
+      r.textContent = 'Resume where you left off \u2193';
+      r.onclick = function (e) {
+        e.preventDefault();
+        scrollTo({ top: saved, behavior: 'smooth' });
+        r.remove();
+      };
+      var at = document.querySelector('.voicebar') ||
+               document.querySelector('main section.level3');
+      if (at) at.parentNode.insertBefore(r, at);
+      else body.appendChild(r);
+    }
+    var t;
+    addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var y = Math.round(scrollY);
+        ls.setItem('mw-pos:' + file, y);
+        if (y > saved + 400 && document.querySelector('.resume')) {
+          document.querySelector('.resume').remove();
+        }
+        var end = document.documentElement.scrollHeight - innerHeight;
+        if (y >= end - 600) ls.setItem('mw-read:' + file, '1');
+      }, 250);
+    });
+  } else if (body.classList.contains('toc')) {
+    var last = ls.getItem('mw-last'), cont;
+    document.querySelectorAll('main ol a').forEach(function (a) {
+      var f = a.getAttribute('href').split('/').pop();
+      if (ls.getItem('mw-read:' + f)) a.parentNode.classList.add('read');
+      if (f === last) {
+        a.parentNode.classList.add('last');
+        cont = a;
+      }
+    });
+    if (cont) {
+      var p = document.createElement('p');
+      p.className = 'continue';
+      p.innerHTML = 'Continue reading: <a></a>';
+      p.querySelector('a').href = cont.getAttribute('href');
+      p.querySelector('a').textContent = cont.textContent + ' \u2192';
+      var ol = document.querySelector('main ol');
+      ol.parentNode.insertBefore(p, ol);
+    }
+  }
+})();
+</script>
+</body>
+</html>

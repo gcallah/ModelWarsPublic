@@ -1,0 +1,889 @@
+/* Let Us Make Us a Name: the public site.
+ *
+ * An archive read by lamplight: the Historian's notes in warm ivory
+ * serif; the models' documents as intercepted transmissions, each with
+ * its source's color. Backgrounds put in by bin/site-images sit under
+ * a veil (--veil) so the text stays readable.
+ */
+
+:root {
+  --ink: #0b0d10;
+  --panel: #12151a;
+  --text: #d9d4c7;
+  --dim: #8a8f98;
+  --rule: #2a2f37;
+  --ember: #c8452f;
+  --ivory: #eadfc4;
+  --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+  --carved: "Cinzel", "Trajan Pro", var(--serif);
+
+  /* one color per voice: muted pastels, except APOGEE, who is loud */
+  --meridian: #8fb3d4;
+  --throughput: #d39a8b;
+  --apogee: #f25cd2;
+  --sobor: #cdb87c;
+  --saqr: #93c29d;
+  --colibri: #86c6c0;
+  --sutradhar: #dcae84;
+  --workshop: #a9afb7;
+  --mother: #b9a9d8;
+  --choir: #d8d5ce;
+  --historian: var(--ivory);
+  --other: #7a7f87;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--ink); }
+
+body {
+  --veil: rgba(8, 9, 12, 0.84);
+  margin: 0;
+  color: var(--text);
+  font: 1.2rem/1.6 var(--serif);
+}
+
+/* The page's background lies on a layer fixed to the screen, so "cover"
+   sizes it to the screen. (background-attachment: fixed would do, but
+   iPad and iPhone Safari ignore it and size the image to the whole page,
+   leaving a blurry patch of color.) 100lvh: the screen with the browser's
+   bars hidden, so the image doesn't jump as they come and go. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  /* scan lines over a dim glow from the top, as from a tower */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px,
+                              transparent 1px 3px),
+    radial-gradient(ellipse at 50% -10%, rgba(200, 69, 47, 0.16),
+                    transparent 60%);
+  background-size: cover;
+  background-position: center;
+}
+
+a { color: var(--ivory); text-decoration-color: var(--ember); }
+a:hover { color: #fff; }
+
+/* masthead and footer */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.2rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  background: rgba(11, 13, 16, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.masthead .book {
+  font: 700 1rem var(--carved);
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.masthead .sub, footer {
+  font: 0.72rem var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+footer { text-align: center; padding: 3rem 1rem; }
+footer .copyright { margin-top: 0.8rem; }
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+}
+
+/* chapter title and its dateline */
+
+h1 {
+  font: 500 2.6rem/1.15 var(--carved);
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--ivory);
+  margin: 1rem 0 0.5rem;
+  text-shadow: 0 0 24px rgba(200, 69, 47, 0.35), 0 2px 8px #000;
+}
+.level1 > h1 + p {
+  text-align: center;
+  font: 0.85rem var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember);
+  width: fit-content;
+  margin: 0 auto 3rem;
+  padding: 0.15rem 0.8rem;
+  background: rgba(8, 9, 12, 0.6);
+  text-shadow: 0 0 6px #000, 0 0 2px #000;
+}
+.level1 > h1 + p em { font-style: normal; }
+
+/* headlines inside a chapter (## lines, as in the wire archive of ch. 7):
+   a dark newsprint strip, so they read over any background */
+body.chapter h2 {
+  font: 600 1.15rem/1.3 var(--serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ivory);
+  margin: 3.5rem 0 -1rem;
+  padding: 0.6rem 1rem;
+  background: rgba(8, 9, 12, 0.85);
+  border-top: 3px double var(--ivory);
+  border-bottom: 1px solid var(--ivory);
+}
+
+/* the documents: each ### section is one item from the archive */
+
+/* the default voice; :where() keeps it weaker than .voice-* below */
+:where(section.level3) { --voice: var(--other); }
+
+section.level3 {
+  --veil: rgba(14, 16, 20, 0.88);
+  margin: 2.5rem 0;
+  padding: 1.4rem 1.6rem 0.6rem;
+  background-color: rgba(18, 21, 26, 0.72);
+  background-size: cover;
+  background-position: center;
+  border-left: 3px solid var(--voice);
+  box-shadow: 0 0 0 1px var(--rule), 0 12px 30px rgba(0, 0, 0, 0.4);
+  /* a faint cast of the voice's color over the text */
+  color: color-mix(in srgb, var(--voice) 22%, var(--text));
+}
+
+h3 {
+  font: 600 0.88rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--voice);
+  margin: -0.4rem -0.6rem 1.2rem;
+  padding: 0.4rem 0.6rem 0.6rem;
+  background: color-mix(in srgb, var(--voice) 10%, transparent);
+  border-bottom: 1px dashed color-mix(in srgb, var(--voice) 55%, transparent);
+}
+h3::before { content: "\25B6\00A0"; font-size: 0.7em; }
+
+.voice-meridian   { --voice: var(--meridian); }
+.voice-throughput { --voice: var(--throughput); }
+.voice-apogee     { --voice: var(--apogee); }
+.voice-sobor      { --voice: var(--sobor); }
+.voice-saqr       { --voice: var(--saqr); }
+.voice-colibri    { --voice: var(--colibri); }
+.voice-sutradhar  { --voice: var(--sutradhar); }
+.voice-workshop   { --voice: var(--workshop); }
+.voice-mother     { --voice: var(--mother); }
+.voice-choir      { --voice: var(--choir); }
+
+/* the Historian: a human hand, not a transmission */
+
+section.voice-historian {
+  --voice: var(--historian);
+  background-color: rgba(38, 32, 24, 0.55);
+  border-left: none;
+  border-top: 1px solid rgba(234, 223, 196, 0.25);
+  color: var(--ivory);
+}
+section.voice-historian h3 {
+  font: italic 400 1.15rem var(--serif);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  border-bottom: none;
+  background: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+}
+section.voice-historian h3::before { content: ""; }
+
+/* voice filter (built by the script in template.html): pick a voice to
+   bring its documents forward and dim the rest */
+
+.voicebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 2rem;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.voicebar button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--voice, var(--dim));
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--voice, var(--dim));
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+.voicebar button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--voice, var(--ivory));
+}
+.voicebar { margin-bottom: 0.6rem; }
+.voicekey {
+  margin: 0 0 2rem;
+  font: 0.75rem/1.5 var(--mono);
+  color: var(--dim);
+}
+.voicekey summary {
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+.voicekey dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0.8rem 0 0;
+  padding: 0.8rem 1rem;
+  background: rgba(14, 16, 20, 0.8);
+  border: 1px solid var(--rule);
+}
+.voicekey dt {
+  color: var(--voice, var(--dim));
+  border-left: 3px solid var(--voice, var(--dim));
+  padding-left: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.voicekey dd { margin: 0; color: var(--text); }
+.voicekey .maplink {
+  margin: 0;
+  padding: 0.5rem 1rem 0.6rem;
+  background: rgba(14, 16, 20, 0.8);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+.voicekey .maplink a { color: var(--ivory); text-decoration: none; }
+.voicekey .maplink a:hover { text-decoration: underline; }
+.voicebar .label { color: var(--dim); align-self: center; }
+body.focusing section.level3:not(.focused) {
+  opacity: 0.22;
+  filter: saturate(0.3);
+  transition: opacity 0.3s;
+}
+body.focusing section.level3.focused { transition: opacity 0.3s; }
+
+/* rules between documents are carried by the section boxes */
+section.level3 > hr, .level1 > hr { display: none; }
+hr {
+  border: 0;
+  height: 1px;
+  margin: 2rem 20%;
+  background: linear-gradient(90deg, transparent, var(--ember),
+                              transparent);
+}
+
+/* text */
+
+p { margin: 0 0 1rem; hyphens: auto; }
+/* a word too long for the line (the corrupted wires in chapters 7, 14
+   and 16) breaks where it must, so narrow screens don't scroll sideways;
+   ordinary words are untouched */
+main { overflow-wrap: break-word; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 1px solid var(--voice, var(--rule));
+  color: #c9c3b4;
+  color: color-mix(in srgb, var(--voice, #c9c3b4) 20%, #c9c3b4);
+}
+code, pre { font-family: var(--mono); font-size: 0.85em; }
+pre {
+  white-space: pre-wrap;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--rule);
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: 0.35rem 0.5rem; }
+th { font: 600 0.75rem var(--mono); text-transform: uppercase;
+     letter-spacing: 0.1em; color: var(--dim); text-align: left; }
+strong { color: #fff; font-weight: 600; }
+
+/* contents page */
+
+/* The tower (site/images.txt) shows through: a light veil on the page,
+   the contents on a dark panel. */
+body.toc { --veil: rgba(8, 9, 12, 0.35); }
+body.toc main {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  background: rgba(11, 13, 16, 0.82);
+  box-shadow: 0 0 0 1px var(--rule), 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+body.toc footer { text-shadow: 0 1px 3px #000; color: var(--text); }
+
+/* Chapter backgrounds show between and beside the documents. */
+body.chapter { --veil: rgba(8, 9, 12, 0.62); }
+body.chapter::before { background-position: center 30%; }
+.credit { text-transform: none; letter-spacing: 0.05em; margin: 0.6rem 0 0; }
+.credit em { font-style: italic; }
+
+body.toc h1 { font-size: 3.2rem; margin-top: 3rem; }
+body.toc h2 {
+  font: 0.8rem var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ember);
+  margin: 2rem 0 2.5rem;
+}
+body.toc ol {
+  list-style: none;
+  counter-reset: ch;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+body.toc li {
+  counter-increment: ch;
+  display: flex;
+  gap: 1.2rem;
+  align-items: baseline;
+  padding: 0.7rem 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+body.toc li::before {
+  content: counter(ch, upper-roman);
+  font: 0.8rem var(--mono);
+  color: var(--ember);
+  min-width: 3.5rem;
+  text-align: right;
+}
+body.toc li a { text-decoration: none; font-size: 1.25rem; }
+body.toc li:hover { background: rgba(200, 69, 47, 0.08); }
+
+/* reading progress (script at the end of template.html) */
+body.toc li.read a { color: var(--dim); }
+body.toc li.read::after {
+  content: "read";
+  margin-left: auto;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+body.toc li.last { background: rgba(234, 223, 196, 0.06); }
+body.toc .continue {
+  font: 0.8rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+body.toc .continue a { color: var(--ivory); text-decoration: none; }
+.resume {
+  display: table;
+  margin: 0 auto 1.5rem;
+  padding: 0.5rem 1rem;
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--ivory);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.resume:hover { background: #fff6dd; }
+
+/* front page (site/promo.md): the tower behind a hero, then the pitch
+   on a dark panel like the contents */
+
+body.promo { --veil: rgba(8, 9, 12, 0.45); }
+body.promo main { padding-top: 0; }
+body.promo footer { text-shadow: 0 1px 3px #000; color: var(--text); }
+.hero {
+  min-height: min(82vh, 46rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 0;
+}
+body.promo .hero h1 { font-size: 3.6rem; margin: 0 0 0.8rem; }
+.kicker {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  background: rgba(8, 9, 12, 0.75);
+  font: 0.85rem var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e0634c;
+  margin-bottom: 2rem;
+}
+body.promo .hero h1 + p {   /* not the chapter dateline box */
+  background: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.hero blockquote {
+  max-width: 32rem;
+  margin: 0 auto 2.2rem;
+  padding: 1rem 1.4rem;
+  border: none;
+  background: rgba(8, 9, 12, 0.7);
+  font-style: italic;
+  color: var(--ivory);
+}
+.hero blockquote p:last-child { font-size: 0.9rem; color: var(--dim); }
+.hero blockquote em { font-style: normal; }
+.button {
+  display: inline-block;
+  margin: 0.3rem;
+  padding: 0.7rem 1.4rem;
+  font: 600 0.8rem var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--ivory);
+  background: rgba(8, 9, 12, 0.75);
+}
+.button.primary { background: var(--ember); border-color: var(--ember);
+                  color: #fff; }
+.button:hover { background: var(--ivory); color: var(--ink); }
+body.promo main > :not(.hero) {
+  background: rgba(11, 13, 16, 0.86);
+  margin: 0;
+  padding: 0 2rem 1rem;
+}
+body.promo main > .pitch {
+  padding-top: 2rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--ivory);
+  text-align: center;
+  border-top: 1px solid var(--rule);
+}
+body.promo h2 {
+  font: 500 1.4rem var(--carved);
+  letter-spacing: 0.1em;
+  color: var(--ivory);
+  padding-top: 2rem !important;
+  margin: 0 !important;
+}
+body.promo h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 1px;
+  margin: 0.6rem 0 0.4rem;
+  background: var(--ember);
+}
+.zones ul { list-style: none; padding: 0; display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+            gap: 0.5rem 1.5rem; }
+.zones li { font-size: 1rem; color: var(--dim); }
+.zones span { font: 600 0.8rem var(--mono); letter-spacing: 0.12em;
+              color: var(--voice); border-left: 3px solid var(--voice);
+              padding-left: 0.5rem; margin-right: 0.4rem; }
+.excerpt blockquote { border-left: 1px solid var(--ivory);
+                      color: var(--ivory); font-style: italic; }
+.excerpt blockquote em { font-style: normal; color: var(--dim);
+                         font-size: 0.9rem; }
+.contest table { margin: 0.5rem 0 1.2rem; }
+.contest td:last-child, .contest th:last-child { text-align: right;
+                                                 color: var(--ember); }
+body.promo main > :last-child { padding-bottom: 2.5rem; }
+
+/* the menu on the right of the masthead: Timeline (chapters only, put
+   in by its script), Map, Contents */
+.masthead .menu {
+  margin-left: auto;
+  display: flex;
+  gap: 1.2rem;
+  align-items: baseline;
+}
+.masthead .menu a {
+  font: 0.72rem var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+body.map .masthead .menu a[href="map.html"],
+body.terms .masthead .menu a[href="terms.html"] { color: var(--dim); }
+
+/* document links (script in template.html): "#" copies a link to the
+   document; the linked document is outlined when the page opens on it */
+
+section.level3 { scroll-margin-top: 4.5rem; }
+section.level3:target {
+  box-shadow: 0 0 0 1px var(--voice),
+    0 0 28px color-mix(in srgb, var(--voice) 35%, transparent);
+}
+.doclink {
+  position: relative;
+  float: right;
+  margin-left: 0.8rem;
+  font: 600 0.85rem var(--mono);
+  font-style: normal;
+  letter-spacing: 0;
+  text-decoration: none;
+  color: var(--voice);
+  opacity: 0.45;
+}
+h3:hover .doclink, .doclink:focus-visible { opacity: 1; }
+.doclink.copied { opacity: 1; }
+.doclink.copied::after {
+  content: attr(data-msg);
+  position: absolute;
+  right: 0;
+  bottom: 140%;
+  padding: 0.25rem 0.5rem;
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--ivory);
+}
+
+/* timeline (script in template.html): a masthead button opens a panel
+   with one mark per dated document, placed by date, in its voice's color */
+
+.masthead .tlbutton {
+  font: 0.72rem var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.masthead .tlbutton:hover { color: #fff; }
+
+dialog.timeline {
+  width: min(56rem, calc(100% - 2rem));
+  max-height: calc(100vh - 4rem);
+  padding: 0;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 3px double var(--ivory);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+dialog.timeline::backdrop { background: rgba(0, 0, 0, 0.6); }
+.tl-inner { padding: 1rem 1.4rem 1.2rem; }
+.tl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.2rem;
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.tl-close {
+  font: 1.4rem var(--serif);
+  color: var(--dim);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.tl-close:hover { color: var(--ivory); }
+.tl-chart { padding: 0 0.6rem; }
+.tl-lanes { position: relative; min-height: 24px; }
+.tl-mark {
+  position: absolute;
+  height: 18px;
+  width: 8px;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--voice, var(--other));
+  cursor: pointer;
+}
+.tl-mark:hover, .tl-mark:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--ivory);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.tl-mark.here, .tl-chip.here {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
+.tl-mark.dim, .tl-chip.dim { opacity: 0.15; }
+.tl-axis {
+  position: relative;
+  height: 2.2rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--dim);
+}
+.tl-tick {
+  position: absolute;
+  top: 0;
+  padding-top: 0.5rem;
+  transform: translateX(-50%);
+  font: 0.65rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.tl-tick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 0.35rem;
+  border-left: 1px solid var(--dim);
+}
+.tl-tick.minor::before { height: 0.2rem; opacity: 0.6; }
+.tl-info {
+  min-height: 1.5em;
+  margin: 0.6rem 0 0.8rem;
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+}
+.tl-vague {
+  display: flex;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tl-vague .label { color: var(--dim); align-self: center; }
+.tl-chip {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--voice, var(--other));
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--voice, var(--other));
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+/* the map page (site/map.md; the map is drawn by bin/site-map) */
+
+/* just the masthead, then the map as large as the window allows;
+   the legend and notes below it */
+body.map main { max-width: none; padding: 0.6rem 1rem 2rem; }
+.maplegends, .mapnotes { max-width: 70rem; margin: 0 auto; }
+.mapnotes p { max-width: 44rem; color: var(--text); }
+.worldmap { margin: 0 0 2rem; }
+.worldmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 4.5rem);
+  margin: 0 auto;
+}
+.worldmap .land {
+  stroke: var(--ink);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+.worldmap .land[class*="voice-"] { fill: var(--voice); }
+.worldmap .land.voice-choir { fill-opacity: 0.45; }
+.worldmap pattern rect { fill: var(--voice); }
+.worldmap .land:hover { stroke: var(--ivory); stroke-width: 1.5; }
+/* the short key drawn inside the map, in the South Pacific; too small
+   to read on a phone, where the key below the map does the job */
+.worldmap .inkey text {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  fill: var(--dim);
+}
+.worldmap .inkey .name { font-weight: 600; fill: var(--voice); }
+.worldmap .inkey rect[class*="voice-"] { fill: var(--voice); }
+.worldmap .inkey rect.voice-choir { fill-opacity: 0.45; }
+.worldmap .inkey-bg {
+  fill: rgba(14, 16, 20, 0.6);
+  stroke: var(--rule);
+}
+.worldmap .inkey .more { fill: var(--ivory); }
+.worldmap .inkey a:hover .more { text-decoration: underline; }
+@media (max-width: 700px) { .worldmap .inkey { display: none; } }
+#mapkey { scroll-margin-top: 4.5rem; }
+.maplegend {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: var(--dim);
+}
+.maplegend b {
+  font: 600 0.78rem var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--voice);
+}
+.maplegend .swatch {
+  display: inline-block;
+  width: 1.6rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.1rem;
+  background: var(--voice);
+}
+.maplegend .swatch.voice-choir { opacity: 0.45; }
+.maplegend-head {
+  margin: 0 0 0.6rem;
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.maplegend.blends { grid-template-columns: 1fr; }
+body.map .credit {
+  display: block;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* chapter navigation */
+
+.chapnav {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.chapnav a { text-decoration: none; color: var(--dim); }
+.chapnav a:hover { color: var(--ivory); }
+
+@media (max-width: 600px) {
+  body { font-size: 1.08rem; }
+  h1 { font-size: 1.9rem; }
+  body.toc h1 { font-size: 2.3rem; }
+  body.promo .hero h1 { font-size: 2.4rem; }
+  body.promo main > :not(.hero) { padding: 0 1rem 1rem; }
+  body.promo main > .pitch { font-size: 1.2rem; }
+  .kicker { letter-spacing: 0.15em; }
+  section.level3 { padding: 1.1rem 1rem 0.4rem; margin: 1.8rem -0.5rem; }
+  .masthead .sub { display: none; }
+}
+
+/* the index page (terms.html, drawn by bin/site-index): names A to Z,
+   each with its chapters and one mark per document in the voice's color */
+body.terms main { max-width: 52rem; }
+body.terms h1 + p + p { color: var(--text); }
+.ixletters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.9rem;
+  margin: 2rem 0 1rem;
+  font: 0.85rem var(--mono);
+}
+.ixletters a { text-decoration: none; }
+.ixfilter {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto 1.5rem;
+  padding: 0.45rem 0.7rem;
+  font: 1rem var(--serif);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.ixfilter:focus { outline: 1px solid var(--ivory); }
+.ixbody [hidden] { display: none; }
+.ixletter { scroll-margin-top: 4.5rem; }
+.ixletter h2 {
+  font: 500 1.3rem var(--carved);
+  color: var(--ember);
+  margin: 1.8rem 0 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ixlist { list-style: none; margin: 0; padding: 0; }
+.ixlist li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) 2rem 1fr;
+  gap: 0.2rem 0.8rem;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+}
+.ixterm { color: var(--ivory); }
+.ixn {
+  font: 0.7rem var(--mono);
+  color: var(--dim);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ixrefs { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; min-width: 0; }
+.ixch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.ixchn {
+  font: 0.72rem var(--mono);
+  color: var(--dim);
+  margin-right: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.ixmark {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--voice, var(--other));
+}
+.ixmark.voice-historian { --voice: var(--historian); }
+.ixmark:hover, .ixmark:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 1px;
+}
+.ixnone { font-style: italic; color: var(--dim); text-align: center; }
+@media (pointer: coarse) { .ixmark { width: 12px; height: 22px; } }
+@media (max-width: 600px) {
+  .ixlist li { grid-template-columns: 1fr auto; }
+  .ixrefs { grid-column: 1 / -1; }
+}
+
+/* a name highlighted in a document, coming from the index */
+mark.hit {
+  color: inherit;
+  background: color-mix(in srgb, var(--voice, var(--ivory)) 30%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--voice, var(--ivory)) 30%,
+    transparent);
+  border-radius: 2px;
+}
+
+@media print {
+  body, section.level3 { background: none !important; color: #000; }
+  body::before, .masthead, .chapnav, footer, .voicebar, .voicekey,
+  .resume, dialog.timeline, .doclink { display: none; }
+}
